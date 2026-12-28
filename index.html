@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>darrens vinyl</title>
-<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -728,7 +728,7 @@
 </main>
 
 <footer>
-  <p>Data via the Discogs API · Updates automatically as the collection changes</p>
+  <p>Data from Discogs · <span id="updatedLabel"></span></p>
 </footer>
 
 <div class="modal-overlay" id="modalOverlay">
@@ -1030,7 +1030,7 @@
       statLine.innerHTML = `<strong>${allRecords.length}</strong> records · <strong>${formatsCount}</strong> formats`;
 
       if(updatedAt){
-        document.getElementById('updatedLabel').textContent = 'Last updated ' + new Date(updatedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+        const ul = document.getElementById('updatedLabel'); if(ul) ul.textContent = 'Last updated ' + new Date(updatedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
       }
       loadingState.style.display = 'none';
       contentArea.style.display = 'block';
