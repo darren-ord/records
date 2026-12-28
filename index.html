@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>darrens vinyl</title>
+<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8;
+    --paper-raised:#FFFFFF;
+    --ink:#1A1A18;
+    --ink-soft:#3A3935;
+    --gray:#6B6862;
+    --gray-faint:#A7A39A;
+    --line:#E8E5DD;
+    --line-strong:#D8D4C8;
+    --accent:#C44536;
+    --accent-soft:#C4453614;
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+
+  /* ---------- Focus ---------- */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+
+  /* ---------- Header ---------- */
+  .masthead{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .masthead-inner{
+    max-width:1280px;
+    margin:0 auto;
+    padding:22px 32px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+  }
+  .brand-mark{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    border:2px solid var(--ink);
+    position:relative;
+    flex:none;
+    top:2px;
+  }
+  .brand-mark::after{
+    content:"";
+    position:absolute;
+    top:50%; left:50%;
+    width:3px; height:3px;
+    background:var(--ink);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .brand-title{
+    font-family:'Archivo Narrow', sans-serif;
+    font-weight:700;
+    font-size:21px;
+    letter-spacing:-0.01em;
+    text-transform:lowercase;
+  }
+  .brand-sub{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--gray);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .stat-line{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--gray);
+    letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .stat-line strong{
+    color:var(--ink);
+    font-weight:600;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:1280px;
+    margin:0 auto;
+    padding:64px 32px 40px;
+  }
+  .hero-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero-label::before{
+    content:"";
+    width:24px;
+    height:1px;
+    background:var(--accent);
+  }
+  h1.hero-title{
+    font-family:'Archivo Narrow', sans-serif;
+    font-weight:700;
+    font-size:clamp(40px, 6vw, 72px);
+    line-height:0.98;
+    letter-spacing:-0.015em;
+    margin:0 0 22px;
+    max-width:16ch;
+  }
+  .hero-desc{
+    font-size:16px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin:0;
+  }
+
+  /* ---------- Decades ---------- */
+  .decades{
+    max-width:1280px;
+    margin:0 auto;
+    padding:0 32px 48px;
+  }
+  .decades-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gray-faint);
+    margin:0 0 20px;
+  }
+  .decades-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-left:1px solid var(--line-strong);
+  }
+  .decade-item{
+    padding:0 28px 0 20px;
+    border-right:1px solid var(--line);
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .decade-item:hover{
+    background:var(--accent-soft);
+  }
+  .decade-item.active{
+    background:var(--accent-soft);
+    border-right-color:var(--accent);
+  }
+  .decade-count{
+    font-family:'Archivo Narrow', sans-serif;
+    font-weight:700;
+    font-size:clamp(28px, 3.5vw, 44px);
+    line-height:1;
+    color:var(--ink);
+    display:block;
+    margin-bottom:4px;
+  }
+  .decade-item.active .decade-count{
+    color:var(--accent);
+  }
+  .decade-range{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:var(--gray);
+    display:block;
+    padding-bottom:16px;
+  }
+  .decade-bar{
+    height:2px;
+    background:var(--line-strong);
+    margin:10px 0 0;
+    width:100%;
+  }
+  .decade-bar-fill{
+    height:2px;
+    background:var(--accent);
+    transition:width .4s cubic-bezier(.2,.7,.2,1);
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    max-width:1280px;
+    margin:0 auto;
+    padding:0 32px 28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px;
+  }
+  .search-wrap{
+    position:relative;
+    flex:1 1 240px;
+    min-width:200px;
+  }
+  .search-wrap input{
+    width:100%;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    padding:11px 14px 11px 32px;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    background:var(--paper-raised);
+    color:var(--ink);
+  }
+  .search-wrap input::placeholder{ color:var(--gray-faint); }
+  .search-wrap svg{
+    position:absolute;
+    left:11px; top:50%;
+    transform:translateY(-50%);
+    width:14px; height:14px;
+    color:var(--gray-faint);
+    pointer-events:none;
+  }
+  select{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    padding:11px 14px;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    background:var(--paper-raised);
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .view-toggle{
+    display:flex;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    overflow:hidden;
+    flex:none;
+  }
+  .view-toggle button{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    padding:11px 16px;
+    background:var(--paper-raised);
+    border:none;
+    color:var(--gray);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    border-right:1px solid var(--line-strong);
+  }
+  .view-toggle button:last-child{ border-right:none; }
+  .view-toggle button.active{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .view-toggle svg{ width:13px; height:13px; }
+
+  /* ---------- Main ---------- */
+  main{
+    max-width:1280px;
+    margin:0 auto;
+    padding:36px 32px 100px;
+    min-height:400px;
+  }
+
+  /* ---------- Loading state ---------- */
+  .loading-state{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:100px 20px;
+    color:var(--gray);
+    gap:18px;
+  }
+  .spinner{
+    width:28px; height:28px;
+    border-radius:50%;
+    border:2px solid var(--line-strong);
+    border-top-color:var(--accent);
+    animation:spin 0.8s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .loading-text{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- Error / empty state ---------- */
+  .empty-state{
+    text-align:center;
+    padding:100px 20px;
+    color:var(--gray);
+  }
+  .empty-state h3{
+    font-family:'Archivo Narrow', sans-serif;
+    font-size:22px;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+  .empty-state p{
+    font-size:14px;
+    max-width:42ch;
+    margin:0 auto 6px;
+    line-height:1.6;
+  }
+  .empty-state code{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    background:var(--line);
+    padding:2px 6px;
+    border-radius:2px;
+  }
+
+  /* ---------- Grid view ---------- */
+  .grid-view{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(190px, 1fr));
+    gap:28px 22px;
+  }
+  .record-card{
+    cursor:pointer;
+    border:none;
+    background:none;
+    padding:0;
+    text-align:left;
+    font:inherit;
+    color:inherit;
+  }
+  .cover-frame{
+    position:relative;
+    aspect-ratio:1/1;
+    background:var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    margin-bottom:12px;
+  }
+  .cover-frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .vinyl-peek{
+    position:absolute;
+    top:50%; right:-38%;
+    width:78%; height:78%;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at center, var(--ink) 0 6%, transparent 6.5%),
+      repeating-radial-gradient(circle at center, #2b2a27 0 2px, #232220 2px 4px);
+    transform:translateY(-50%) translateX(0);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);
+    box-shadow:-6px 0 14px rgba(0,0,0,0.25);
+  }
+  .record-card:hover .vinyl-peek{
+    transform:translateY(-50%) translateX(-46%);
+  }
+  .record-card:hover .cover-frame img{
+    transform:translateX(-6%);
+  }
+  .record-card:focus-visible .cover-frame{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+  .card-artist{
+    font-family:'Archivo Narrow', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    line-height:1.3;
+    margin:0 0 3px;
+    color:var(--ink);
+  }
+  .card-title{
+    font-size:13px;
+    color:var(--gray);
+    line-height:1.4;
+    margin:0 0 6px;
+    font-style:italic;
+  }
+  .card-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.03em;
+    color:var(--gray-faint);
+    text-transform:uppercase;
+    display:flex;
+    gap:8px;
+  }
+
+  /* ---------- List view ---------- */
+  .list-view{ display:none; }
+  .list-view.active{ display:block; }
+  .grid-view.hidden{ display:none; }
+
+  .list-head{
+    display:grid;
+    grid-template-columns:48px 1.6fr 1.4fr 90px 110px 100px;
+    gap:16px;
+    padding:0 0 12px;
+    border-bottom:1px solid var(--line-strong);
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--gray);
+  }
+  .list-head button{
+    background:none;
+    border:none;
+    font:inherit;
+    color:inherit;
+    cursor:pointer;
+    padding:0;
+    text-align:left;
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .list-head button:hover{ color:var(--ink); }
+  .sort-arrow{ font-size:9px; opacity:0.5; }
+  .sort-arrow.active{ opacity:1; color:var(--accent); }
+
+  .list-row{
+    display:grid;
+    grid-template-columns:48px 1.6fr 1.4fr 90px 110px 100px;
+    gap:16px;
+    align-items:center;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+    background:none;
+    border-left:none; border-right:none; border-top:none;
+    width:100%;
+    text-align:left;
+    font:inherit;
+    color:inherit;
+  }
+  .list-row:hover{ background:var(--accent-soft); }
+  .list-row:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .list-thumb{
+    width:40px; height:40px;
+    border-radius:2px;
+    object-fit:cover;
+    background:var(--line);
+    flex:none;
+  }
+  .list-artist{
+    font-family:'Archivo Narrow', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .list-title{
+    font-size:13.5px;
+    color:var(--gray);
+    font-style:italic;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .list-year, .list-format, .list-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--gray);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  /* ---------- Results count ---------- */
+  .results-bar{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--gray-faint);
+    letter-spacing:0.03em;
+    margin-bottom:20px;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(26,26,24,0.55);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:24px;
+  }
+  .modal-overlay.active{ display:flex; }
+  .modal-card{
+    background:var(--paper-raised);
+    max-width:720px;
+    width:100%;
+    max-height:88vh;
+    overflow-y:auto;
+    border-radius:4px;
+    display:grid;
+    grid-template-columns:280px 1fr;
+  }
+  @media (max-width:640px){
+    .modal-card{ grid-template-columns:1fr; }
+  }
+  .modal-cover{
+    background:var(--ink);
+    position:relative;
+  }
+  .modal-cover img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .modal-body{
+    padding:32px 30px;
+    position:relative;
+  }
+  .modal-close{
+    position:absolute;
+    top:18px; right:18px;
+    background:none;
+    border:none;
+    font-size:22px;
+    line-height:1;
+    cursor:pointer;
+    color:var(--gray);
+    font-family:'JetBrains Mono', monospace;
+  }
+  .modal-close:hover{ color:var(--ink); }
+  .modal-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 10px;
+  }
+  .modal-artist{
+    font-family:'Archivo Narrow', sans-serif;
+    font-weight:700;
+    font-size:24px;
+    margin:0 0 4px;
+    line-height:1.15;
+  }
+  .modal-title{
+    font-size:15px;
+    font-style:italic;
+    color:var(--gray);
+    margin:0 0 22px;
+  }
+  .modal-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px 20px;
+    border-top:1px solid var(--line);
+    padding-top:20px;
+  }
+  .modal-field dt{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gray-faint);
+    margin:0 0 4px;
+  }
+  .modal-field dd{
+    font-size:13.5px;
+    margin:0;
+    color:var(--ink-soft);
+  }
+  .modal-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:24px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--accent);
+    text-decoration:none;
+    border-bottom:1px solid currentColor;
+    padding-bottom:1px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 32px;
+    max-width:1280px;
+    margin:0 auto;
+  }
+  footer p{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--gray-faint);
+    margin:0;
+    letter-spacing:0.02em;
+  }
+
+  @media (max-width:680px){
+    .list-head, .list-row{
+      grid-template-columns:40px 1.4fr 90px;
+    }
+    .list-title, .list-label{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand-title">darrens</div>
+        <div class="brand-sub">Record Collection</div>
+      </div>
+    </div>
+    <div class="stat-line" id="statLine">loading collection&hellip;</div>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-label">Discogs / All Records</p>
+  <h1 class="hero-title">All my records, in one place.</h1>
+  <p class="hero-desc">A live view of records I have collected, pulled straight from Discogs — sleeve art, pressings, and the year each one landed on the shelf.</p>
+</section>
+
+<section class="decades" id="decadesSection" style="display:none;">
+  <p class="decades-label">By decade</p>
+  <div class="decades-list" id="decadesList"></div>
+</section>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="Search artist or title&hellip;" aria-label="Search collection">
+  </div>
+  <select id="sortSelect" aria-label="Sort by">
+    <option value="added-desc">Recently added</option>
+    <option value="artist-asc">Artist A–Z</option>
+    <option value="artist-desc">Artist Z–A</option>
+    <option value="year-desc">Year, newest</option>
+    <option value="year-asc">Year, oldest</option>
+  </select>
+  <select id="formatSelect" aria-label="Filter by format">
+    <option value="">All formats</option>
+  </select>
+  <div class="view-toggle" role="group" aria-label="Choose view">
+    <button id="gridBtn" class="active" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Grid
+    </button>
+    <button id="listBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      List
+    </button>
+  </div>
+</div>
+
+<main>
+  <div id="loadingState" class="loading-state">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="loading-text">Loading collection&hellip;</p>
+  </div>
+
+  <div id="contentArea" style="display:none;">
+    <p class="results-bar" id="resultsBar"></p>
+
+    <div class="grid-view" id="gridView"></div>
+
+    <div class="list-view" id="listView">
+      <div class="list-head">
+        <span></span>
+        <button data-sort="artist">Artist <span class="sort-arrow" data-arrow="artist">↑</span></button>
+        <button data-sort="title">Title</button>
+        <button data-sort="year">Year <span class="sort-arrow" data-arrow="year">↑</span></button>
+        <span>Label</span>
+        <span>Format</span>
+      </div>
+      <div id="listRows"></div>
+    </div>
+  </div>
+
+  <div id="errorState" class="empty-state" style="display:none;">
+    <h3>Couldn't load the collection</h3>
+    <p id="errorMessage">Discogs didn't respond the way we expected.</p>
+    <p>You can check the collection directly on <a href="https://www.discogs.com/user/darrenord/collection" target="_blank" rel="noopener" style="color:var(--accent);">Discogs</a> in the meantime.</p>
+  </div>
+</main>
+
+<footer>
+  <p>Data via the Discogs API · Updates automatically as the collection changes</p>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<script>
+(function(){
+  const USERNAME = 'darrenord';
+
+  let allRecords = [];
+  let currentSort = 'added-desc';
+  let currentFormat = '';
+  let currentSearch = '';
+  let currentDecade = null;
+  let updatedAt = null;
+  let listSortKey = null;
+  let listSortDir = 1;
+
+  const loadingState = document.getElementById('loadingState');
+  const contentArea = document.getElementById('contentArea');
+  const errorState = document.getElementById('errorState');
+  const errorMessage = document.getElementById('errorMessage');
+  const statLine = document.getElementById('statLine');
+  const gridView = document.getElementById('gridView');
+  const listRows = document.getElementById('listRows');
+  const resultsBar = document.getElementById('resultsBar');
+  const formatSelect = document.getElementById('formatSelect');
+
+  async function fetchAllReleases(){
+    const res = await fetch('collection.json', { cache: 'no-cache' });
+    if(!res.ok){
+      if(res.status === 404) throw new Error('NOT_FOUND');
+      throw new Error('HTTP_' + res.status);
+    }
+    const data = await res.json();
+    updatedAt = data.updated || null;
+    return data.releases || [];
+  }
+
+  function normalize(releases){
+    return releases.map(r => {
+      const info = r.basic_information || {};
+      const artists = (info.artists || []).map(a => a.name.replace(/\s*\(\d+\)\s*$/, '')).join(', ');
+      const formats = (info.formats || []).map(f => {
+        const desc = (f.descriptions || []).join(', ');
+        return desc ? `${f.name} (${desc})` : f.name;
+      });
+      const labels = (info.labels || []).map(l => l.name);
+      return {
+        instanceId: r.instance_id,
+        releaseId: info.id,
+        artist: artists || 'Unknown Artist',
+        title: info.title || 'Untitled',
+        year: info.year || null,
+        cover: info.cover_image || info.thumb || '',
+        formats: formats,
+        formatPrimary: (info.formats && info.formats[0] && info.formats[0].name) || '',
+        labels: labels,
+        labelPrimary: labels[0] || '—',
+        catno: (info.labels && info.labels[0] && info.labels[0].catno) || '',
+        dateAdded: r.date_added || '',
+        resourceUrl: info.resource_url ? `https://www.discogs.com/release/${info.id}` : '#'
+      };
+    });
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function populateFormats(records){
+    const formats = new Set();
+    records.forEach(r => { if(r.formatPrimary) formats.add(r.formatPrimary); });
+    [...formats].sort().forEach(f => {
+      const opt = document.createElement('option');
+      opt.value = f;
+      opt.textContent = f;
+      formatSelect.appendChild(opt);
+    });
+  }
+
+  function applyFilters(){
+    let list = [...allRecords];
+
+    if(currentSearch){
+      const q = currentSearch.toLowerCase();
+      list = list.filter(r => r.artist.toLowerCase().includes(q) || r.title.toLowerCase().includes(q));
+    }
+    if(currentFormat){
+      list = list.filter(r => r.formatPrimary === currentFormat);
+    }
+    if(currentDecade !== null){
+      list = list.filter(r => r.year && Math.floor(r.year / 10) * 10 === currentDecade);
+    }
+
+    switch(currentSort){
+      case 'artist-asc': list.sort((a,b) => a.artist.localeCompare(b.artist)); break;
+      case 'artist-desc': list.sort((a,b) => b.artist.localeCompare(a.artist)); break;
+      case 'year-desc': list.sort((a,b) => (b.year||0) - (a.year||0)); break;
+      case 'year-asc': list.sort((a,b) => (a.year||9999) - (b.year||9999)); break;
+      case 'added-desc': default:
+        list.sort((a,b) => new Date(b.dateAdded) - new Date(a.dateAdded)); break;
+    }
+
+    if(listSortKey){
+      list.sort((a,b) => {
+        let av = a[listSortKey], bv = b[listSortKey];
+        if(listSortKey === 'year'){ av = av||0; bv = bv||0; }
+        else { av = (av||'').toLowerCase(); bv = (bv||'').toLowerCase(); }
+        if(av < bv) return -1 * listSortDir;
+        if(av > bv) return 1 * listSortDir;
+        return 0;
+      });
+    }
+
+    return list;
+  }
+
+  function render(){
+    const list = applyFilters();
+    resultsBar.textContent = `${list.length} record${list.length === 1 ? '' : 's'}`;
+
+    gridView.innerHTML = list.map(r => `
+      <button class="record-card" data-id="${r.instanceId}" aria-label="${escapeHtml(r.artist)} — ${escapeHtml(r.title)}">
+        <div class="cover-frame">
+          <div class="vinyl-peek" aria-hidden="true"></div>
+          <img src="${escapeHtml(r.cover)}" alt="" loading="lazy" onerror="this.style.opacity=0.15">
+        </div>
+        <p class="card-artist">${escapeHtml(r.artist)}</p>
+        <p class="card-title">${escapeHtml(r.title)}</p>
+        <div class="card-meta"><span>${r.year || '—'}</span><span>${escapeHtml(r.formatPrimary)}</span></div>
+      </button>
+    `).join('');
+
+    listRows.innerHTML = list.map(r => `
+      <button class="list-row" data-id="${r.instanceId}">
+        <img class="list-thumb" src="${escapeHtml(r.cover)}" alt="" loading="lazy" onerror="this.style.opacity=0.15">
+        <span class="list-artist">${escapeHtml(r.artist)}</span>
+        <span class="list-title">${escapeHtml(r.title)}</span>
+        <span class="list-year">${r.year || '—'}</span>
+        <span class="list-label">${escapeHtml(r.labelPrimary)}</span>
+        <span class="list-format">${escapeHtml(r.formatPrimary)}</span>
+      </button>
+    `).join('');
+
+    attachCardListeners();
+  }
+
+  function attachCardListeners(){
+    document.querySelectorAll('[data-id]').forEach(el => {
+      el.addEventListener('click', () => openModal(el.dataset.id));
+    });
+  }
+
+  function openModal(instanceId){
+    const r = allRecords.find(x => String(x.instanceId) === String(instanceId));
+    if(!r) return;
+    const modalCard = document.getElementById('modalCard');
+    modalCard.innerHTML = `
+      <div class="modal-cover">
+        <img src="${escapeHtml(r.cover)}" alt="${escapeHtml(r.artist)} — ${escapeHtml(r.title)}" onerror="this.style.opacity=0.2">
+      </div>
+      <div class="modal-body">
+        <button class="modal-close" aria-label="Close">&times;</button>
+        <p class="modal-eyebrow">${r.year || 'Year unknown'}</p>
+        <h2 class="modal-artist">${escapeHtml(r.artist)}</h2>
+        <p class="modal-title">${escapeHtml(r.title)}</p>
+        <dl class="modal-grid">
+          <div class="modal-field"><dt>Format</dt><dd>${escapeHtml(r.formats.join(', ') || '—')}</dd></div>
+          <div class="modal-field"><dt>Label</dt><dd>${escapeHtml(r.labelPrimary)}</dd></div>
+          <div class="modal-field"><dt>Catalog #</dt><dd>${escapeHtml(r.catno || '—')}</dd></div>
+          <div class="modal-field"><dt>Added</dt><dd>${r.dateAdded ? new Date(r.dateAdded).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) : '—'}</dd></div>
+        </dl>
+        <a class="modal-link" href="${r.resourceUrl}" target="_blank" rel="noopener">View on Discogs →</a>
+      </div>
+    `;
+    modalCard.querySelector('.modal-close').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function closeModal(){
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', e => {
+    if(e.target.id === 'modalOverlay') closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') closeModal();
+  });
+
+  // Controls
+  document.getElementById('searchInput').addEventListener('input', e => {
+    currentSearch = e.target.value;
+    render();
+  });
+  document.getElementById('sortSelect').addEventListener('change', e => {
+    currentSort = e.target.value;
+    listSortKey = null;
+    render();
+  });
+  formatSelect.addEventListener('change', e => {
+    currentFormat = e.target.value;
+    render();
+  });
+
+  const gridBtn = document.getElementById('gridBtn');
+  const listBtn = document.getElementById('listBtn');
+  const gridViewEl = document.getElementById('gridView');
+  const listViewEl = document.getElementById('listView');
+
+  gridBtn.addEventListener('click', () => {
+    gridBtn.classList.add('active'); gridBtn.setAttribute('aria-pressed','true');
+    listBtn.classList.remove('active'); listBtn.setAttribute('aria-pressed','false');
+    gridViewEl.classList.remove('hidden');
+    listViewEl.classList.remove('active');
+  });
+  listBtn.addEventListener('click', () => {
+    listBtn.classList.add('active'); listBtn.setAttribute('aria-pressed','true');
+    gridBtn.classList.remove('active'); gridBtn.setAttribute('aria-pressed','false');
+    listViewEl.classList.add('active');
+    gridViewEl.classList.add('hidden');
+  });
+
+  document.querySelectorAll('.list-head [data-sort]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.sort;
+      if(listSortKey === key){ listSortDir *= -1; }
+      else { listSortKey = key; listSortDir = 1; }
+      document.querySelectorAll('.sort-arrow').forEach(a => {
+        a.classList.remove('active');
+        a.textContent = '↑';
+      });
+      const arrow = document.querySelector(`[data-arrow="${key}"]`);
+      if(arrow){
+        arrow.classList.add('active');
+        arrow.textContent = listSortDir === 1 ? '↑' : '↓';
+      }
+      render();
+    });
+  });
+
+  // Decades
+  function buildDecades(records){
+    const counts = {};
+    records.forEach(r => {
+      if(!r.year) return;
+      const decade = Math.floor(r.year / 10) * 10;
+      counts[decade] = (counts[decade] || 0) + 1;
+    });
+    const decades = Object.keys(counts).map(Number).sort((a,b) => a - b);
+    const max = Math.max(...Object.values(counts));
+
+    const list = document.getElementById('decadesList');
+    list.innerHTML = decades.map(d => `
+      <div class="decade-item" data-decade="${d}" role="button" tabindex="0" aria-pressed="false">
+        <span class="decade-count">${counts[d]}</span>
+        <span class="decade-range">${d}s</span>
+        <div class="decade-bar"><div class="decade-bar-fill" style="width:${Math.round(counts[d]/max*100)}%"></div></div>
+      </div>
+    `).join('');
+
+    document.getElementById('decadesSection').style.display = '';
+
+    list.querySelectorAll('.decade-item').forEach(el => {
+      const activate = () => {
+        const d = Number(el.dataset.decade);
+        if(currentDecade === d){
+          currentDecade = null;
+          el.classList.remove('active');
+          el.setAttribute('aria-pressed','false');
+        } else {
+          currentDecade = d;
+          list.querySelectorAll('.decade-item').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
+          el.classList.add('active');
+          el.setAttribute('aria-pressed','true');
+        }
+        render();
+      };
+      el.addEventListener('click', activate);
+      el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); activate(); } });
+    });
+  }
+
+  // Init
+  async function init(){
+    try {
+      const raw = await fetchAllReleases();
+      if(raw.length === 0){
+        throw new Error('EMPTY');
+      }
+      allRecords = normalize(raw);
+      populateFormats(allRecords);
+      buildDecades(allRecords);
+
+      const years = allRecords.map(r => r.year).filter(Boolean);
+      const formatsCount = new Set(allRecords.map(r => r.formatPrimary)).size;
+      statLine.innerHTML = `<strong>${allRecords.length}</strong> records · <strong>${formatsCount}</strong> formats`;
+
+      if(updatedAt){
+        document.getElementById('updatedLabel').textContent = 'Last updated ' + new Date(updatedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+      }
+      loadingState.style.display = 'none';
+      contentArea.style.display = 'block';
+      render();
+    } catch(err){
+      console.error(err);
+      loadingState.style.display = 'none';
+      errorState.style.display = 'block';
+      statLine.textContent = 'collection unavailable';
+
+      if(err.message === 'NOT_FOUND'){
+        errorMessage.textContent = 'collection.json was not found next to this page. Run the update script to create it (see README).';
+      } else if(err.message === 'EMPTY'){
+        errorMessage.textContent = 'collection.json is empty. Re-run the update script.';
+      } else {
+        errorMessage.textContent = 'Could not read collection.json. If you opened the file directly from disk, serve it through a web server instead (browsers block local file reads).';
+      }
+    }
+  }
+
+  init();
+})();
+</script>
+
+</body>
+</html>
